@@ -1,7 +1,7 @@
 
 # Customer cohorts, RFM segments and lifetime value for an online retailer
 
-About 24% of this shop's customers bring in roughly 68% of its revenue. This project looks at who those customers are, how many new customers come back, and what the next year might be worth.
+About 24% of this shop's identifiable customers bring in roughly 68% of the revenue that can be linked to a customer. This project looks at who those customers are, how many new customers come back, and what the next year might be worth.
 
 ## The question
 
@@ -15,7 +15,7 @@ Many of the shop's customers are probably wholesale buyers rather than ordinary 
 
 ## What I did
 
-**Cleaning (notebook 01).** I removed 34,335 exact duplicate rows, kept cancelled invoices in a separate returns table, and removed rows that are not real products (postage, fees, manual adjustments, gift vouchers, test items). About 23% of the raw rows have no Customer ID, so they are left out of the customer-level work. After cleaning I had 5,852 customers with an ID and about £19.6 million of product sales. Roughly 13% of that revenue has no Customer ID.
+**Cleaning (notebook 01).** I removed 34,335 exact duplicate rows, kept cancelled invoices in a separate returns table, and removed rows that are not real products (postage, fees, manual adjustments, gift vouchers, test items, and stock adjustments with negative quantities or zero prices). About 23% of the raw rows have no Customer ID, so they are left out of the customer-level work. After cleaning I had 5,852 customers with an ID and about £19.6 million of product sales. Roughly 13% of that revenue has no Customer ID.
 
 **Cohort retention (notebook 02).** I grouped customers by the month of their first purchase and, with SQL in DuckDB, counted how many of each group bought again in the following months.
 
